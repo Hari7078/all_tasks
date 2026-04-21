@@ -1,0 +1,22 @@
+server:
+  port: 7077
+
+spring:
+  application:
+    name: task-service
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3306/task_service
+    username: root
+    password: Hari#7078
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true 
+    service-url:
+       defaultZone: http://localhost:7076/eureka/
+  

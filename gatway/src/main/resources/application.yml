@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: GATEWAY-SERVICE
+  cloud:
+    gateway:
+      routes:
+        - id: TASK-USER-SERVICE
+          uri: lb://TASK-USER-SERVICE
+          predicates:
+            - Path=/auth/**,/api/users/**
+
+        - id: TASK-SERVICE
+          uri: lb://TASK-SERVICE
+          predicates:
+            - Path=/api/tasks/**,/tasks/**
+
+        - id: TASK_SUBMISSION_SERVICES
+          uri: lb://TASK_SUBMISSION_SERVICES
+          predicates:
+            - Path=/api/submissions/**,/submission/**
+
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:7076/eureka/
+  instance:
+    prefer-ip-address: true
